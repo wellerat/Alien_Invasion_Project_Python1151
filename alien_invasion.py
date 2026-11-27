@@ -39,7 +39,7 @@ class AlienInvasion:
 
         self.screen = pygame.display.set_mode(
             (self.settings.screen_width, self.settings.screen_height))
-        pygame.display.set_caption("Alien Invasion - Track 1")
+        pygame.display.set_caption("Alien Invasion - Track 1 - Milestone 2")
 
         # Create an instance to store game statistics,
         # and create a scoreboard
@@ -51,7 +51,7 @@ class AlienInvasion:
         self.aliens = pygame.sprite.Group()
 
         self._create_fleet()
-        # Start Alien Invasion in an inactive state.
+        # Start Alien Invasion in an active state.
         self.game_active = True
 
         # Make the Play Button
