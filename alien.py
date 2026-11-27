@@ -24,6 +24,7 @@ class Alien(Sprite):
         super().__init__()
         self.screen = ai_game.screen
         self.settings = ai_game.settings
+        self.health = 3
 
         #Load the alien image and set its rect attribute.
         self.image = pygame.image.load(Path("images")/"alien.bmp")

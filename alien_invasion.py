@@ -248,11 +248,15 @@ class AlienInvasion:
         """Respond to bullet-alien collisions"""  
         # Remove any bullets and aliens that have collided.
         collisions = pygame.sprite.groupcollide(
-            self.bullets, self.aliens, True, True)
+            self.bullets, self.aliens, True, False)
 
         if collisions:
-            for alien in collisions.values():
-                self.stats.score += self.settings.alien_points * len(alien)
+            for aliens_hit in collisions.values():
+                for alien in aliens_hit:
+                    alien.health -= 1
+                    if alien.health <= 0:
+                        alien.kill()
+                #self.stats.score += self.settings.alien_points * len(alien)
             self.sb.prep_score()
             # self.sb.check_high_score()
 
