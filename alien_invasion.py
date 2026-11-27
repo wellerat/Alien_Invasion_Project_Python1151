@@ -75,10 +75,10 @@ class AlienInvasion:
             current_x = alien_width
             current_y += 2 * alien_height    
 
-    def _create_alien(self, x_position, y_position):   
+    def _create_alien(self, x_position, y_position, alien_type):   
             """Create an alien at the specified x and y coordinates and 
                 add it to the fleet."""     
-            new_alien = Alien(self)
+            new_alien = Alien(self, "Tank")
             new_alien.x = x_position
             new_alien.rect.x = x_position
             new_alien.rect.y = y_position

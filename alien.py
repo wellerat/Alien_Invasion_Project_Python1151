@@ -19,12 +19,20 @@ from pygame.sprite import Sprite
 class Alien(Sprite):
     """A class to represent a single alien in the fleet"""
 
-    def __init__(self, ai_game):
+    def __init__(self, ai_game, alien_type="Scout"):
         """Initialize teh alien and set its starting position"""
         super().__init__()
         self.screen = ai_game.screen
         self.settings = ai_game.settings
-        self.health = 3
+        self.alien_type = alien_type
+        self.heath = 1
+
+        if self.alien_type == "Scout":
+            self.health = 1
+        elif self.alien_type == "Soldier":
+            self.health = 3
+        elif self.alien_type == "Tank":
+            self.health = 5
 
         #Load the alien image and set its rect attribute.
         self.image = pygame.image.load(Path("images")/"alien.bmp")
