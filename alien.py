@@ -25,17 +25,19 @@ class Alien(Sprite):
         self.screen = ai_game.screen
         self.settings = ai_game.settings
         self.alien_type = alien_type
-        self.heath = 1
 
         if self.alien_type == "Scout":
             self.health = 1
+            self.image = pygame.image.load(Path("images/alien_scout.bmp"))
         elif self.alien_type == "Soldier":
             self.health = 3
+            self.image = pygame.image.load(Path("images/alien_soldier.bmp"))
         elif self.alien_type == "Tank":
+            self.image = pygame.image.load(Path("images/alien_tank.bmp"))
             self.health = 5
 
         #Load the alien image and set its rect attribute.
-        self.image = pygame.image.load(Path("images")/"alien.bmp")
+        #self.image = pygame.image.load(Path("images")/"alien.bmp")
         self.rect = self.image.get_rect()
 
         # Start each new alien near the top left of the screen
