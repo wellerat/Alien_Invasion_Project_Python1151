@@ -28,13 +28,16 @@ class Alien(Sprite):
 
         if self.alien_type == "Scout":
             self.health = 1
+            self.speed_multiplyer = 1.5
             self.image = pygame.image.load(Path("images/alien_scout.bmp"))
         elif self.alien_type == "Soldier":
             self.health = 3
+            self.speed_multiplyer = 1
             self.image = pygame.image.load(Path("images/alien_soldier.bmp"))
         elif self.alien_type == "Tank":
-            self.image = pygame.image.load(Path("images/alien_tank.bmp"))
             self.health = 5
+            self.speed_multiplyer = .5
+            self.image = pygame.image.load(Path("images/alien_tank.bmp"))
 
         #Load the alien image and set its rect attribute.
         #self.image = pygame.image.load(Path("images")/"alien.bmp")
@@ -54,5 +57,7 @@ class Alien(Sprite):
 
     def update(self):
         """Move the alien to the right."""
-        self.x += self.settings.alien_speed * self.settings.fleet_direction
+        self.x += (self.settings.alien_speed * 
+                   self.speed_multiplyer *
+                   self.settings.fleet_direction)
         self.rect.x = self.x
