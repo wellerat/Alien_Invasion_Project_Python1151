@@ -64,16 +64,25 @@ class AlienInvasion:
         # Spacing between aliens is one alien width and one alien height.
         alien = Alien(self)
         alien_width, alien_height = alien.rect.size
+        alien_ship = "Scout"
+        row_number = 0
 
         current_x, current_y = alien_width, alien_height
         while current_y < (self.settings.screen_height - 3 * alien_height):
+            if row_number < 2:
+                alien_ship = "Tank"
+            elif row_number <4:
+                alien_ship = "Soldier"
+            else:
+                alien_ship = "Scout"
             while current_x < (self.settings.screen_width - 2 * alien_width):
-                self._create_alien(current_x, current_y, "Scout")
+                self._create_alien(current_x, current_y, alien_ship)
                 current_x +=2 * alien_width
 
             # Finished a row; reset x value, and increment y value
             current_x = alien_width
-            current_y += 2 * alien_height    
+            current_y += 2 * alien_height
+            row_number += 1    
 
     def _create_alien(self, x_position, y_position, alien_type):   
             """Create an alien at the specified x and y coordinates and 
