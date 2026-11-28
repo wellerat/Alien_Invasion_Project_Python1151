@@ -1,16 +1,19 @@
 """
-Program: alien_invation.py
+Program: alien_invasion.py
 
-Purpose:  A modified version of the Alien Invation game.  Added 
-          mulitple weapon types, including standard, double, and 
-          spread shots.
+Purpose:  A modified version of the Alien Invasion game.  Added 
+          mulitple weapon types, including standard (basic), double (standard), and 
+          spread(ultimate) shots.
+          
+          Added Scout, Soldier, and Tank alien types with health-based collision logic,
+          varied movement speeds, and dynamic fleet creation.
           
 Author: Ann Cooper
 
 Starter Code: Python Crash Course, 3rd Edition by Eric Matthes
 
 Date Created: 10/22/26
-Date Updated: 11/14/26
+Date Updated: 11/28/26
 """
 
 import sys
@@ -85,13 +88,13 @@ class AlienInvasion:
             row_number += 1    
 
     def _create_alien(self, x_position, y_position, alien_type):   
-            """Create an alien at the specified x and y coordinates and 
-                add it to the fleet."""     
-            new_alien = Alien(self, alien_type)
-            new_alien.x = x_position
-            new_alien.rect.x = x_position
-            new_alien.rect.y = y_position
-            self.aliens.add(new_alien)
+        """Create an alien at the specified x and y coordinates and 
+            add it to the fleet."""     
+        new_alien = Alien(self, alien_type)
+        new_alien.x = x_position
+        new_alien.rect.x = x_position
+        new_alien.rect.y = y_position
+        self.aliens.add(new_alien)
 
     def _check_fleet_edges(self):
         """Respond appropriately if any aliens have reached an edge."""
@@ -141,7 +144,7 @@ class AlienInvasion:
             self.clock.tick(60)
 
     def _check_events(self):
-        """Respond to keypresses adn mouse events"""  
+        """Respond to keypresses and mouse events"""  
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()   
@@ -233,7 +236,7 @@ class AlienInvasion:
 
     def _fire_double(self):
         """Fire two bullets at the same time from slightly differnt positions.
-           Both bullets go striaght up."""
+           Both bullets go straight up."""
         left_bullet = Bullet(self)
         right_bullet = Bullet(self)
 
