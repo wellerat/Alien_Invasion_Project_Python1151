@@ -8,18 +8,18 @@ Author: Ann Cooper
 Starter Code: Python Crash Course, 3rd Edition by Eric Matthes
 
 Date Created: 10/22/26
-Date Updated: 11/10/26
+Date Updated: 11/28/26
 """
 
 class Settings:
-    """A class to store all settings for Alien Invasion"""
+    """A class to store all settings for Alien Invasion."""
 
     def __init__(self):
-        """ Initialize the game's settings"""
+        """Initialize the game's settings."""
 
         # Screen settings
         self.screen_width = 1000
-        self.screen_height = 600
+        self.screen_height = 850
         self.bg_color = (230, 230, 230)
 
         #ship settings
@@ -64,4 +64,3 @@ class Settings:
         self.alien_speed *= self.speedup_scale
 
         self.alien_points = int(self.alien_points * self.score_scale)
-        print(self.alien_points)

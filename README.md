@@ -1,3 +1,7 @@
+Link for Milestone 2:  https://youtu.be/SLYZlJHnmTM
+
+
+Link for Milesone 1
 YouTube Link for Demo:  https://youtu.be/RZmG2QcCzHI
 
 # Alien Invasion - Track 1: Custom Game Mechanics
@@ -29,6 +33,28 @@ Spacebar -> shoots bullets at aliens
 1 -> Select the standard or Basic shot
 2 -> Select the double or Power shot
 3 -> Select the spread or Ultimate shot
+
+## Milestone 2 Features
+
+There are three types of aliens now:
+
+    "Scouts"
+        Blue in coler
+        'Die' or are removed after 1 bullet collision
+        Move faster than the other aliens
+
+    "Soldier"
+        Green in color
+        'Die' or are removed after 3 bullet collisions
+        Move slower than "Scouts" but faster than "Tanks"
+
+    "Tank"
+        Yellow in color
+        'Die' or are rmoeved after 5 bullet collicions
+        Move slower than other aliens
+
+    
+    Fleet speed increases as waves are cleared.
 
 ## Project contains:
 

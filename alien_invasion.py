@@ -1,16 +1,19 @@
 """
-Program: alien_invation.py
+Program: alien_invasion.py
 
-Purpose:  A modified version of the Alien Invation game.  Added 
-          mulitple weapon types, including standard, double, and 
-          spread shots.
+Purpose:  A modified version of the Alien Invasion game.  Added 
+          mulitple weapon types, including standard (basic), double (standard), and 
+          spread(ultimate) shots.
+          
+          Added Scout, Soldier, and Tank alien types with health-based collision logic,
+          varied movement speeds, and dynamic fleet creation.
           
 Author: Ann Cooper
 
 Starter Code: Python Crash Course, 3rd Edition by Eric Matthes
 
 Date Created: 10/22/26
-Date Updated: 11/14/26
+Date Updated: 11/28/26
 """
 
 import sys
@@ -39,7 +42,7 @@ class AlienInvasion:
 
         self.screen = pygame.display.set_mode(
             (self.settings.screen_width, self.settings.screen_height))
-        pygame.display.set_caption("Alien Invasion - Track 1")
+        pygame.display.set_caption("Alien Invasion - Track 1 - Milestone 2")
 
         # Create an instance to store game statistics,
         # and create a scoreboard
@@ -51,7 +54,7 @@ class AlienInvasion:
         self.aliens = pygame.sprite.Group()
 
         self._create_fleet()
-        # Start Alien Invasion in an inactive state.
+        # Start Alien Invasion in an active state.
         self.game_active = True
 
         # Make the Play Button
@@ -64,25 +67,34 @@ class AlienInvasion:
         # Spacing between aliens is one alien width and one alien height.
         alien = Alien(self)
         alien_width, alien_height = alien.rect.size
+        alien_ship = "Scout"
+        row_number = 0
 
         current_x, current_y = alien_width, alien_height
         while current_y < (self.settings.screen_height - 3 * alien_height):
+            if row_number < 2:
+                alien_ship = "Tank"
+            elif row_number <4:
+                alien_ship = "Soldier"
+            else:
+                alien_ship = "Scout"
             while current_x < (self.settings.screen_width - 2 * alien_width):
-                self._create_alien(current_x, current_y)
+                self._create_alien(current_x, current_y, alien_ship)
                 current_x +=2 * alien_width
 
             # Finished a row; reset x value, and increment y value
             current_x = alien_width
-            current_y += 2 * alien_height    
+            current_y += 2 * alien_height
+            row_number += 1    
 
-    def _create_alien(self, x_position, y_position):   
-            """Create an alien at the specified x and y coordinates and 
-                add it to the fleet."""     
-            new_alien = Alien(self)
-            new_alien.x = x_position
-            new_alien.rect.x = x_position
-            new_alien.rect.y = y_position
-            self.aliens.add(new_alien)
+    def _create_alien(self, x_position, y_position, alien_type):   
+        """Create an alien at the specified x and y coordinates and 
+            add it to the fleet."""     
+        new_alien = Alien(self, alien_type)
+        new_alien.x = x_position
+        new_alien.rect.x = x_position
+        new_alien.rect.y = y_position
+        self.aliens.add(new_alien)
 
     def _check_fleet_edges(self):
         """Respond appropriately if any aliens have reached an edge."""
@@ -132,7 +144,7 @@ class AlienInvasion:
             self.clock.tick(60)
 
     def _check_events(self):
-        """Respond to keypresses adn mouse events"""  
+        """Respond to keypresses and mouse events"""  
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()   
@@ -224,7 +236,7 @@ class AlienInvasion:
 
     def _fire_double(self):
         """Fire two bullets at the same time from slightly differnt positions.
-           Both bullets go striaght up."""
+           Both bullets go straight up."""
         left_bullet = Bullet(self)
         right_bullet = Bullet(self)
 
@@ -248,11 +260,15 @@ class AlienInvasion:
         """Respond to bullet-alien collisions"""  
         # Remove any bullets and aliens that have collided.
         collisions = pygame.sprite.groupcollide(
-            self.bullets, self.aliens, True, True)
+            self.bullets, self.aliens, True, False)
 
         if collisions:
-            for alien in collisions.values():
-                self.stats.score += self.settings.alien_points * len(alien)
+            for aliens_hit in collisions.values():
+                for alien in aliens_hit:
+                    alien.health -= 1
+                    if alien.health <= 0:
+                        alien.kill()
+                #self.stats.score += self.settings.alien_points * len(alien)
             self.sb.prep_score()
             # self.sb.check_high_score()
 
