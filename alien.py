@@ -32,14 +32,17 @@ class Alien(Sprite):
         if self.alien_type == "Scout":
             self.health = 1
             self.speed_multiplier = 1.5
+            self.points = 10
             self.image = pygame.image.load(Path("images/alien_scout.bmp"))
         elif self.alien_type == "Soldier":
             self.health = 3
             self.speed_multiplier = 1
+            self.points = 30
             self.image = pygame.image.load(Path("images/alien_soldier.bmp"))
         elif self.alien_type == "Tank":
             self.health = 5
             self.speed_multiplier = 0.5
+            self.points = 60
             self.image = pygame.image.load(Path("images/alien_tank.bmp"))
 
         # Load the alien image and set its rect attribute.

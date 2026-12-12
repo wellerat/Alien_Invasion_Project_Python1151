@@ -271,7 +271,7 @@ class AlienInvasion:
                     alien.health -= 1
                     if alien.health <= 0:
                         alien.kill()
-                        self.stats.score += self.settings.alien_points
+                        self.stats.score += alien.points
             self.sb.prep_score()
             self.sb.check_high_score()
 
