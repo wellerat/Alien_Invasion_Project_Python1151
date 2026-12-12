@@ -325,8 +325,8 @@ class AlienInvasion:
             (60,60,60)
         )    
 
-        self.screen.blit(weapon_text, (20,20))
-        self.screen.blit(level_text, (20, 60))
+        self.screen.blit(weapon_text, (350,20))
+        self.screen.blit(level_text, (350,60))
 
         pygame.display.flip()   
 
