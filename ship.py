@@ -10,7 +10,7 @@ Author: Ann Cooper
 Starter Code: Python Crash Course, 3rd Edition by Eric Matthes
 
 Date Created: 10/22/26
-Date Updated: 11/10/26
+Date Updated: 11/28/26
 """
 
 from pathlib import Path
@@ -29,7 +29,7 @@ class Ship(Sprite):
 
         #Load the ship image and gets its rect
 
-        self.image = pygame.image.load(Path("images")/"ship.bmp")
+        self.image = pygame.image.load(Path("images/ship.bmp"))
         self.rect = self.image.get_rect()
 
         # Start each new ship at the bottom center of the screen
