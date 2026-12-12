@@ -71,11 +71,11 @@ class AlienInvasion:
         alien_ship = "Scout"
         row_number = 0
 
-        current_x, current_y = alien_width, alien_height
+        current_x, current_y = alien_width, alien_height*2
         while current_y < (self.settings.screen_height - 3 * alien_height):
-            if row_number < 2:
+            if row_number < 1:
                 alien_ship = "Tank"
-            elif row_number <4:
+            elif row_number < 3:
                 alien_ship = "Soldier"
             else:
                 alien_ship = "Scout"
@@ -103,6 +103,23 @@ class AlienInvasion:
             if alien.check_edges():
                 self._change_fleet_direction()
                 break
+
+    def _count_alien_types(self):
+        """Count the remaining alien types"""
+
+        scouts = 0
+        soldiers = 0
+        tanks = 0
+
+        for alien in self.aliens:
+            if alien.alien_type == "Scout":
+                scouts +=1
+            elif alien.alien_type =="Soldier":
+                soldiers +=1
+            elif alien.alien_type == "Tank":
+                tanks +=1
+
+        return scouts, soldiers, tanks        
 
     def _change_fleet_direction(self):
         """Drop the entire fleet and change the fleet's direction."""
@@ -320,13 +337,38 @@ class AlienInvasion:
         ) 
 
         level_text = self.weapon_font.render(
-            f"Wave: {self.stats.level}",
+            f"    Wave:   {self.stats.level}",
             True,
             (60,60,60)
         )    
 
+
+
         self.screen.blit(weapon_text, (350,20))
         self.screen.blit(level_text, (350,60))
+        scouts, soldiers, tanks = self._count_alien_types()
+
+        scout_text = self.weapon_font.render(
+            f"Scouts: {scouts}",
+            True,
+            (60,60,60)
+        )
+
+        soldier_text = self.weapon_font.render(
+            f"Soldiers: {soldiers}",
+            True,
+            (60,60,60)
+        )
+
+        tank_text = self.weapon_font.render(
+            f"Tanks: {tanks}",
+            True,
+            (60,60,60)
+        )
+
+        self.screen.blit(scout_text, (20,70))
+        self.screen.blit(soldier_text, (20,100))
+        self.screen.blit(tank_text, (20,130))
 
         pygame.display.flip()   
 
