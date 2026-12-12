@@ -56,6 +56,7 @@ class AlienInvasion:
         self._create_fleet()
         # Start Alien Invasion in an inactive state.
         self.game_active = False
+        self.game_paused = False
 
         # Make the Play Button
         self.play_button = Button(self, "Play")
@@ -136,7 +137,7 @@ class AlienInvasion:
         while True:
             # Watch for keyboard and mouse events
             self._check_events()
-            if self.game_active:
+            if self.game_active and not self.game_paused:
                 self.ship.update()
                 self._update_bullets()
                 self._update_aliens()
@@ -164,6 +165,8 @@ class AlienInvasion:
                     self.arsenal.current_weapon = "Power"
                 elif event.key == pygame.K_3:
                     self.arsenal.current_weapon = "Ultimate"
+                elif event.key == pygame.K_p:
+                    self.game_paused = not self.game_paused
             elif event.type == pygame.KEYUP:
                 if event.key == pygame.K_RIGHT:
                     self.ship.moving_right = False
