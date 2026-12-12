@@ -114,8 +114,8 @@ class AlienInvasion:
         """Respond to the ship being hit by an alien"""
         if self.stats.ships_left > 0:
            # Decrement  ships_left, and update the scoreboard.
-            #self.stats.ships_left -= 1
-            #self.sb.prep_ships()
+            self.stats.ships_left -= 1
+            self.sb.prep_ships()
 
             # Get rid of any remaining bullets and aliens
             self.bullets.empty()
@@ -184,8 +184,8 @@ class AlienInvasion:
             self.settings.initialize_dynamic_settings()
             # Reset the game statistics.
             self.stats.reset_stats()
-            #self.sb.prep_score()
-            #self.sb.prep_level()
+            self.sb.prep_score()
+            self.sb.prep_level()
             self.sb.prep_ships()
             self.game_active = True
 
@@ -271,9 +271,9 @@ class AlienInvasion:
                     alien.health -= 1
                     if alien.health <= 0:
                         alien.kill()
-                #self.stats.score += self.settings.alien_points * len(alien)
+                        self.stats.score += self.settings.alien_points
             self.sb.prep_score()
-            # self.sb.check_high_score()
+            self.sb.check_high_score()
 
         if not self.aliens:
             #Destroy exiting bullets and create new fleet.
@@ -282,8 +282,8 @@ class AlienInvasion:
             self.settings.increase_speed()
 
             #Increase level
-            #self.stats.level +=1
-            #self.sb.prep_level()
+            self.stats.level +=1
+            self.sb.prep_level()
         
 
     def _update_aliens(self):
@@ -307,7 +307,7 @@ class AlienInvasion:
         self.aliens.draw(self.screen)  
 
         # Draw the scoreboard information.
-        # self.sb.show_score()
+        self.sb.show_score()
 
         # Draw the play button if the game is inactive.
         if not self.game_active:
@@ -317,9 +317,16 @@ class AlienInvasion:
             f"Weapon:  {self.arsenal.current_weapon}",
             True,
             (60,60,60)
-        )     
+        ) 
+
+        level_text = self.weapon_font.render(
+            f"Wave: {self.stats.level}",
+            True,
+            (60,60,60)
+        )    
 
         self.screen.blit(weapon_text, (20,20))
+        self.screen.blit(level_text, (20, 60))
 
         pygame.display.flip()   
 
