@@ -370,6 +370,18 @@ class AlienInvasion:
         self.screen.blit(soldier_text, (20,100))
         self.screen.blit(tank_text, (20,130))
 
+        if self.game_paused:
+            pause_text = self.weapon_font.render(
+                "Paused",
+                True,
+                (255, 0, 0)
+            )
+
+            pause_rect = pause_text.get_rect()
+            pause_rect.center = self.screen.get_rect().center
+
+            self.screen.blit(pause_text, pause_rect)
+
         pygame.display.flip()   
 
 if __name__ == '__main__':
