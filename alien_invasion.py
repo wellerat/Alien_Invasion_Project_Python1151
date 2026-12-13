@@ -27,6 +27,7 @@ from button import Button
 from ship import Ship
 from bullet import Bullet
 from alien import Alien
+from hud import HUD
 
 
 class AlienInvasion:
@@ -52,6 +53,7 @@ class AlienInvasion:
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
         self.aliens = pygame.sprite.Group()
+        self.hud = HUD(self)
 
         self._create_fleet()
         # Start Alien Invasion in an inactive state.
@@ -326,61 +328,11 @@ class AlienInvasion:
         # Draw the scoreboard information.
         self.sb.show_score()
 
+        self.hud.draw()
+
         # Draw the play button if the game is inactive.
         if not self.game_active:
             self.play_button.draw_button() 
-
-        weapon_text = self.weapon_font.render(
-            f"Weapon:  {self.arsenal.current_weapon}",
-            True,
-            (60,60,60)
-        ) 
-
-        level_text = self.weapon_font.render(
-            f"    Wave:   {self.stats.level}",
-            True,
-            (60,60,60)
-        )    
-
-
-
-        self.screen.blit(weapon_text, (350,20))
-        self.screen.blit(level_text, (350,60))
-        scouts, soldiers, tanks = self._count_alien_types()
-
-        scout_text = self.weapon_font.render(
-            f"Scouts: {scouts}",
-            True,
-            (60,60,60)
-        )
-
-        soldier_text = self.weapon_font.render(
-            f"Soldiers: {soldiers}",
-            True,
-            (60,60,60)
-        )
-
-        tank_text = self.weapon_font.render(
-            f"Tanks: {tanks}",
-            True,
-            (60,60,60)
-        )
-
-        self.screen.blit(scout_text, (20,70))
-        self.screen.blit(soldier_text, (20,100))
-        self.screen.blit(tank_text, (20,130))
-
-        if self.game_paused:
-            pause_text = self.weapon_font.render(
-                "Paused",
-                True,
-                (255, 0, 0)
-            )
-
-            pause_rect = pause_text.get_rect()
-            pause_rect.center = self.screen.get_rect().center
-
-            self.screen.blit(pause_text, pause_rect)
 
         pygame.display.flip()   
 
