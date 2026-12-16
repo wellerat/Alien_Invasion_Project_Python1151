@@ -1,3 +1,9 @@
+Link for Final Presentation and Analysis: https://youtu.be/4md4AT2uCAU
+
+Link for Final Presentation SlideDeck: https://studentcscc-my.sharepoint.com/:p:/g/personal/acooper107_student_cscc_edu/IQBrnaNxdBHgRrmfNFzPH0XvAe1DQA7D6dzfcIq4oDPtMe4?e=Khm2iy
+
+Link for Final Demo:  https://youtu.be/OYYUfL-b998
+
 Link for Milestone 2:  https://youtu.be/SLYZlJHnmTM
 
 
@@ -65,3 +71,12 @@ aresenal.py -> Weapon selection
 alien.py -> Alien functionality
 settings.py -> Game settings 
 
+## Final Features 
+
+Added a start button and a pause option, by pressing p
+
+Added a list of how many aliens remained as they were being shot per wave.
+
+Added the score and the high score
+
+THe weapon choice is still viewable, but is in the center top of the screen.
