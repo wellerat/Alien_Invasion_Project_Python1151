@@ -13,7 +13,7 @@ Author: Ann Cooper
 Starter Code: Python Crash Course, 3rd Edition by Eric Matthes
 
 Date Created: 10/22/26
-Date Updated: 11/28/26
+Date Updated: 12/12/26
 """
 
 import sys
@@ -27,6 +27,7 @@ from button import Button
 from ship import Ship
 from bullet import Bullet
 from alien import Alien
+from hud import HUD
 
 
 class AlienInvasion:
@@ -42,7 +43,7 @@ class AlienInvasion:
 
         self.screen = pygame.display.set_mode(
             (self.settings.screen_width, self.settings.screen_height))
-        pygame.display.set_caption("Alien Invasion - Track 1 - Milestone 2")
+        pygame.display.set_caption("Alien Invasion - Track 1 - Final")
 
         # Create an instance to store game statistics,
         # and create a scoreboard
@@ -52,10 +53,12 @@ class AlienInvasion:
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
         self.aliens = pygame.sprite.Group()
+        self.hud = HUD(self)
 
         self._create_fleet()
-        # Start Alien Invasion in an active state.
-        self.game_active = True
+        # Start Alien Invasion in an inactive state.
+        self.game_active = False
+        self.game_paused = False
 
         # Make the Play Button
         self.play_button = Button(self, "Play")
@@ -70,11 +73,11 @@ class AlienInvasion:
         alien_ship = "Scout"
         row_number = 0
 
-        current_x, current_y = alien_width, alien_height
+        current_x, current_y = alien_width, alien_height*2
         while current_y < (self.settings.screen_height - 3 * alien_height):
-            if row_number < 2:
+            if row_number < 1:
                 alien_ship = "Tank"
-            elif row_number <4:
+            elif row_number < 3:
                 alien_ship = "Soldier"
             else:
                 alien_ship = "Scout"
@@ -103,6 +106,23 @@ class AlienInvasion:
                 self._change_fleet_direction()
                 break
 
+    def _count_alien_types(self):
+        """Count the remaining alien types"""
+
+        scouts = 0
+        soldiers = 0
+        tanks = 0
+
+        for alien in self.aliens:
+            if alien.alien_type == "Scout":
+                scouts +=1
+            elif alien.alien_type =="Soldier":
+                soldiers +=1
+            elif alien.alien_type == "Tank":
+                tanks +=1
+
+        return scouts, soldiers, tanks        
+
     def _change_fleet_direction(self):
         """Drop the entire fleet and change the fleet's direction."""
         for alien in self.aliens.sprites():
@@ -113,8 +133,8 @@ class AlienInvasion:
         """Respond to the ship being hit by an alien"""
         if self.stats.ships_left > 0:
            # Decrement  ships_left, and update the scoreboard.
-            #self.stats.ships_left -= 1
-            #self.sb.prep_ships()
+            self.stats.ships_left -= 1
+            self.sb.prep_ships()
 
             # Get rid of any remaining bullets and aliens
             self.bullets.empty()
@@ -136,7 +156,7 @@ class AlienInvasion:
         while True:
             # Watch for keyboard and mouse events
             self._check_events()
-            if self.game_active:
+            if self.game_active and not self.game_paused:
                 self.ship.update()
                 self._update_bullets()
                 self._update_aliens()
@@ -164,6 +184,8 @@ class AlienInvasion:
                     self.arsenal.current_weapon = "Power"
                 elif event.key == pygame.K_3:
                     self.arsenal.current_weapon = "Ultimate"
+                elif event.key == pygame.K_p:
+                    self.game_paused = not self.game_paused
             elif event.type == pygame.KEYUP:
                 if event.key == pygame.K_RIGHT:
                     self.ship.moving_right = False
@@ -181,8 +203,8 @@ class AlienInvasion:
             self.settings.initialize_dynamic_settings()
             # Reset the game statistics.
             self.stats.reset_stats()
-            #self.sb.prep_score()
-            #self.sb.prep_level()
+            self.sb.prep_score()
+            self.sb.prep_level()
             self.sb.prep_ships()
             self.game_active = True
 
@@ -268,9 +290,9 @@ class AlienInvasion:
                     alien.health -= 1
                     if alien.health <= 0:
                         alien.kill()
-                #self.stats.score += self.settings.alien_points * len(alien)
+                        self.stats.score += alien.points
             self.sb.prep_score()
-            # self.sb.check_high_score()
+            self.sb.check_high_score()
 
         if not self.aliens:
             #Destroy exiting bullets and create new fleet.
@@ -279,8 +301,8 @@ class AlienInvasion:
             self.settings.increase_speed()
 
             #Increase level
-            #self.stats.level +=1
-            #self.sb.prep_level()
+            self.stats.level +=1
+            self.sb.prep_level()
         
 
     def _update_aliens(self):
@@ -304,19 +326,13 @@ class AlienInvasion:
         self.aliens.draw(self.screen)  
 
         # Draw the scoreboard information.
-        # self.sb.show_score()
+        self.sb.show_score()
+
+        self.hud.draw()
 
         # Draw the play button if the game is inactive.
-        # if not self.game_active:
-            # self.play_button.draw_button() 
-
-        weapon_text = self.weapon_font.render(
-            f"Weapon:  {self.arsenal.current_weapon}",
-            True,
-            (60,60,60)
-        )     
-
-        self.screen.blit(weapon_text, (20,20))
+        if not self.game_active:
+            self.play_button.draw_button() 
 
         pygame.display.flip()   
 

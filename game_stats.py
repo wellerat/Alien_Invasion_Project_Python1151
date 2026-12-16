@@ -9,7 +9,7 @@ Author: Ann Cooper
 Starter Code: Python Crash Course, 3rd Edition by Eric Matthes
 
 Date Created: 10/22/26
-Date Updated: 11/10/26
+Date Updated: 12/12/26
 """
 class GameStats:
     """Track statistics for Alien Invation"""
@@ -26,3 +26,4 @@ class GameStats:
         self.ships_left = self.settings.ship_limit
         self.score = 0
         self.level = 1
+        
